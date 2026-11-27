@@ -1,0 +1,72 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: salmon;
+    font-family: "Open Sans",Arial,sans-serif;
+    color: white;
+    transition: background .4s
+}
+h1{
+    font-family: "Bebas Neue",Impact,"Arial Narrow",sans-serif;
+    font-size: clamp(64px, 12vw, 120px);
+    line-height: .95;
+    text-align: center;
+    color: firebrick;
+    text-transform: uppercase;
+    letter-spacing: 1px
+}
+body{
+    justify-content: flex-start;
+    padding-top: 12vh
+}
+.wrap{
+    width: min(430px, 92vw);
+    min-height: 220px
+}
+form, li{
+    display: flex;
+    border: 2px solid #111
+}
+input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: none;
+    background: white;
+    color: black;
+    font: 600 14px "Open Sans",sans-serif;
+    outline: none
+}
+button{
+    border: none;
+    padding: 0 14px;
+    font: 600 14px "Open Sans",sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: white
+}
+form button{
+    background: black
+}
+li button{
+    background: darkred
+}
+ul{
+    list-style: none;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+li{
+    height:38px
+}

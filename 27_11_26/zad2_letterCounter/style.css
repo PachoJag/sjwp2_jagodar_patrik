@@ -1,0 +1,42 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: salmon;
+    font-family: "Open Sans",Arial,sans-serif;
+    color: white;
+    transition: background .4s}
+h1{
+    font-family: "Bebas Neue",Impact,"Arial Narrow",sans-serif;
+    font-size: clamp(64px, 12vw, 120px);
+    line-height: .95;
+    text-align: center;
+    color: firebrick;
+    text-transform: uppercase;
+    letter-spacing: 1px
+}
+.box{
+    width: min(300px, 85vw);
+}
+input{
+    width: 100%;
+    padding: 12px;
+    border: 2px solid darkred;
+    background: white;
+    color: firebrick;
+    font: 14px "Open Sans",sans-serif;
+    outline: none
+}
+p{
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 1px
+}
