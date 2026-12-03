@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Zvučna ploča</h1>
+    <p>Klikni gumb ili tipku (W,A,S,D)</p>
+    <div class="ploca">
+      <button class="w sound">w</button>
+      <button class="a sound">a</button>
+      <button class="s sound">s</button>
+      <button class="d sound">d</button>
+    </div>
+    <p id="tipka">Pritisnite gumb ili tipku.</p>
+
+    <script>
+      const sounds = {
+        w: new Audio("sounds/tom-1.mp3"),
+        a: new Audio("sounds/tom-2.mp3"),
+        s: new Audio("sounds/tom-3.mp3"),
+        d: new Audio("sounds/tom-4.mp3"),
+      };
+      const btns = document.querySelectorAll(".sound");
+      const msg = document.getElementById("tipka");
+      function play(key) {
+        const sound = sounds[key];
+        sound.currentTime = 0;
+        sound.play();
+        buttonShow(key);
+      }
+      function buttonShow(key) {
+        const btn = document.querySelector(".sound" + key);
+        btn.classList.add("pressed");
+        setTimeout(function () {
+          btn.classList.remove("pressed");
+        }, 150);
+      }
+
+      function obradiClick() {
+        const key = this.textContent;
+        msg.textContent = "Kliknut gumb za tipku: " + key;
+        play(key);
+      }
+      function obradiKey(event) {
+        const key = event.key.toLowerCase();
+        if (sounds[key]) {
+          msg.textContent = "Pritisnuta tipka: " + key;
+          play(key);
+        } else {
+          msg.textContent = "Nema zvuka za tu tipku.";
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", obradiClick);
+      });
+      document.addEventListener("keydown", obradiKey);
+    </script>
+  </body>
+</html>

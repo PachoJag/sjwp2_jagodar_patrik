@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Digitalni termostat</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    .uredaj { width: 90%; max-width: 360px; margin: 20px auto; padding: 20px; border: 2px solid #333; border-radius: 15px; }
+    button { font-size: 17px; padding: 8px 18px; margin: 5px; cursor: pointer; }
+    #stanje { font-size: 19px; line-height: 1.6; white-space: pre-line; }
+    #grijanje { color: #d00000; font-weight: bold; min-height: 22px; }
+    #upozorenje { color: #666; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Digitalni termostat</h1>
+
+  <div class="uredaj">
+    <p id="stanje"></p>
+    <p id="grijanje"></p>
+    <button id="ukljuci">Uključi</button>
+    <button id="iskljuci">Isključi</button><br>
+    <button id="smanji">− 1 °C</button>
+    <button id="povecaj">+ 1 °C</button>
+    <p id="upozorenje"></p>
+  </div>
+
+  <script>
+    const Termostat = {
+      temperatura: 20,
+      zadanaTemperatura: 20,
+      ukljucen: false,
+
+      ukljuci: function () {
+        this.ukljucen = true;
+      },
+      iskljuci: function () {
+        this.ukljucen = false;
+      },
+      // vraćaju false ako promjena nije dopuštena
+      povecaj: function () {
+        if (!this.ukljucen) return false;
+        this.zadanaTemperatura++;
+        return true;
+      },
+      smanji: function () {
+        if (!this.ukljucen) return false;
+        this.zadanaTemperatura--;
+        return true;
+      },
+      prikaziStanje: function () {
+        return "Termostat: " + (this.ukljucen ? "uključen" : "isključen") +
+          "\nTrenutačna temperatura: " + this.temperatura + " °C" +
+          "\nZadana temperatura: " + this.zadanaTemperatura + " °C";
+      }
+    };
+
+    const stanje = document.getElementById("stanje");
+    const grijanje = document.getElementById("grijanje");
+    const upozorenje = document.getElementById("upozorenje");
+
+    function osvjeziPrikaz() {
+      stanje.textContent = Termostat.prikaziStanje();
+      const grije = Termostat.ukljucen && Termostat.zadanaTemperatura > Termostat.temperatura;
+      grijanje.textContent = grije ? "Grijanje uključeno" : "";
+    }
+
+    function promijeniTemperaturu(uspjelo) {
+      upozorenje.textContent = uspjelo ? "" : "Termostat je isključen – promjena nije dopuštena.";
+      osvjeziPrikaz();
+    }
+
+    document.getElementById("ukljuci").addEventListener("click", function () {
+      Termostat.ukljuci();
+      upozorenje.textContent = "";
+      osvjeziPrikaz();
+    });
+    document.getElementById("iskljuci").addEventListener("click", function () {
+      Termostat.iskljuci();
+      upozorenje.textContent = "";
+      osvjeziPrikaz();
+    });
+    document.getElementById("povecaj").addEventListener("click", function () {
+      promijeniTemperaturu(Termostat.povecaj());
+    });
+    document.getElementById("smanji").addEventListener("click", function () {
+      promijeniTemperaturu(Termostat.smanji());
+    });
+
+    osvjeziPrikaz();
+  </script>
+</body>
+</html>

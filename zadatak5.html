@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Evidencija uređaja</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 15px; }
+    .kartica { border: 2px solid; border-radius: 10px; padding: 10px 15px; margin: 10px 0; }
+    .ispravan { border-color: #2b9348; background: #e9f5db; }
+    .neispravan { border-color: #c1121f; background: #ffe5e5; }
+    button { padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Evidencija uređaja</h1>
+  <button id="filter">Prikaži samo neispravne</button>
+  <div id="popis"></div>
+
+  <script>
+    // Konstruktor
+    function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+      this.naziv = naziv;
+      this.proizvodac = proizvodac;
+      this.godinaProizvodnje = godinaProizvodnje;
+      this.ispravan = ispravan;
+    }
+
+    Uredaj.prototype.prikaziPodatke = function () {
+      return this.naziv + " | " + this.proizvodac + " | " + this.godinaProizvodnje +
+        ". | " + (this.ispravan ? "Ispravan" : "Neispravan");
+    };
+
+    Uredaj.prototype.promijeniStanje = function () {
+      this.ispravan = !this.ispravan;
+    };
+
+    const uredaji = [
+      new Uredaj("Laptop", "Lenovo", 2022, true),
+      new Uredaj("Printer", "HP", 2019, false),
+      new Uredaj("Monitor", "Dell", 2021, true),
+      new Uredaj("Router", "TP-Link", 2020, false)
+    ];
+
+    const popis = document.getElementById("popis");
+    const filter = document.getElementById("filter");
+    let samoNeispravni = false;
+
+    function napraviKarticu(uredaj) {
+      const kartica = document.createElement("div");
+      kartica.className = "kartica " + (uredaj.ispravan ? "ispravan" : "neispravan");
+
+      const tekst = document.createElement("p");
+      tekst.textContent = uredaj.prikaziPodatke();
+
+      const gumb = document.createElement("button");
+      gumb.textContent = "Promijeni stanje";
+      gumb.addEventListener("click", function () {
+        uredaj.promijeniStanje();
+        prikaziUredaje();
+      });
+
+      kartica.append(tekst, gumb);
+      return kartica;
+    }
+
+    function prikaziUredaje() {
+      popis.innerHTML = "";
+
+      const zaPrikaz = uredaji.filter(function (uredaj) {
+        return !samoNeispravni || !uredaj.ispravan;
+      });
+
+      zaPrikaz.forEach(function (uredaj) {
+        popis.appendChild(napraviKarticu(uredaj));
+      });
+
+      if (zaPrikaz.length === 0) {
+        popis.textContent = "Nema neispravnih uređaja.";
+      }
+    }
+
+    function promijeniFilter() {
+      samoNeispravni = !samoNeispravni;
+      filter.textContent = samoNeispravni ? "Prikaži sve" : "Prikaži samo neispravne";
+      prikaziUredaje();
+    }
+
+    filter.addEventListener("click", promijeniFilter);
+    prikaziUredaje();
+  </script>
+</body>
+</html>

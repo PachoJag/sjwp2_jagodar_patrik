@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #rect {
+        width: 90%;
+        max-width: 400px;
+        height: 220px;
+        margin: 20px auto;
+        background: red;
+        border-radius: 10px;
+      }
+      #rect.grn {
+        background-color: limegreen;
+      }
+      button {
+        padding: 10px 25px;
+      }
+      #msg {
+        font-size: 22px;
+        min-height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reakcija na boju</h1>
+    <p>Pokreni program</p>
+    <button id="start">Pokreni</button>
+    <div id="rect"></div>
+    <p id="msg"></p>
+    <p>Najbolje vrijeme: <span id="best">-</span></p>
+
+    <script>
+      const start = document.getElementById("start");
+      const rect = document.getElementById("rect");
+      const msg = document.getElementById("msg");
+      const best = document.getElementById("best");
+
+      const igra = {
+        stanje: "resting",
+        timer: null,
+        startT: 0,
+        bestTime: null,
+      };
+
+      function begin() {
+        if (igra.stanje !== "resting") {
+          return;
+        }
+        igra.stanje = "waiting";
+        start.disabled = true;
+        rect.classList.remove("grn");
+        msg.textContent = "Čekaj zelenu boju";
+        const waitT = Math.random() * 3000 + 2000;
+        igra.timer = setTimeout(colorChange, waitT);
+      }
+
+      function colorChange() {
+        igra.stanje = "clicking";
+        igra.startT = Date.now();
+        rect.classList.add("grn");
+        msg.textContent = "KLIKNI!";
+      }
+
+      function rectClicked() {
+        if (igra.stanje === "waiting") {
+          clearTimeout(igra.timer);
+          endGame("Prerano!");
+        } else if (igra.stanje === "clicking") {
+          const time = Date.now() - igra.startT;
+          saveBestT(time);
+          endGame("Vrijeme reakcije: " + time + " ms");
+        }
+      }
+
+      function saveBestT(time) {
+        if (igra.bestTime === null || time < igra.bestTime) {
+          igra.bestTime = time;
+          best.textContent = time + " ms";
+        }
+      }
+
+      function endGame(text) {
+        igra.stanje = "resting";
+        msg.textContent = text;
+        rect.classList.remove("grn");
+        start.disabled = false;
+        start.textContent = "Pokreni ponovno";
+      }
+
+      start.addEventListener("click", begin);
+      rect.addEventListener("click", rectClicked);
+    </script>
+  </body>
+</html>

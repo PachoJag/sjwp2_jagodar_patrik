@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+      #prostor {
+        position: relative;
+        width: 500px;
+        height: 300px;
+        margin: 20px auto;
+        border: 3px solid black;
+        background: whitesmoke;
+      }
+      #igrac,
+      #cilj {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+      }
+      #cilj {
+        left: 440px;
+        top: 240px;
+        background: gold;
+        border-radius: 50%;
+      }
+      #igrac {
+        z-index: 1;
+      }
+      #poruka {
+        font-size: 22px;
+        min-height: 28px;
+        color: green;
+      }
+      button {
+        font-size: 17px;
+        padding: 8px 25px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dođi do cilja</h1>
+    <p>Koristi strelice ili tipke W, A, S, D. Cilj je žuti krug.</p>
+
+    <div id="prostor">
+      <div id="cilj"></div>
+      <div id="igrac"></div>
+    </div>
+
+    <p id="poruka"></p>
+    <button id="reset">Reset</button>
+
+    <script>
+      const prostor = document.getElementById("prostor");
+      const igracEl = document.getElementById("igrac");
+      const ciljEl = document.getElementById("cilj");
+      const poruka = document.getElementById("poruka");
+      const resetGumb = document.getElementById("reset");
+
+      const VELICINA = 30;
+
+      const Igrac = {
+        x: 0,
+        y: 0,
+        brzina: 10,
+        boja: "blue",
+
+        pomakniLijevo: function () {
+          this.x = Math.max(0, this.x - this.brzina);
+        },
+        pomakniDesno: function () {
+          this.x = Math.min(
+            prostor.clientWidth - VELICINA,
+            this.x + this.brzina,
+          );
+        },
+        pomakniGore: function () {
+          this.y = Math.max(0, this.y - this.brzina);
+        },
+        pomakniDolje: function () {
+          this.y = Math.min(
+            prostor.clientHeight - VELICINA,
+            this.y + this.brzina,
+          );
+        },
+      };
+
+      // tipka -> naziv metode
+      const kontrole = {
+        arrowleft: "pomakniLijevo",
+        a: "pomakniLijevo",
+        arrowright: "pomakniDesno",
+        d: "pomakniDesno",
+        arrowup: "pomakniGore",
+        w: "pomakniGore",
+        arrowdown: "pomakniDolje",
+        s: "pomakniDolje",
+      };
+
+      let pobjeda = false;
+
+      function prikaziIgraca() {
+        igracEl.style.left = Igrac.x + "px";
+        igracEl.style.top = Igrac.y + "px";
+        igracEl.style.backgroundColor = Igrac.boja;
+      }
+
+      // dodiruje li kvadrat igrača područje cilja
+      function provjeriCilj() {
+        const dodir =
+          Igrac.x < ciljEl.offsetLeft + VELICINA &&
+          Igrac.x + VELICINA > ciljEl.offsetLeft &&
+          Igrac.y < ciljEl.offsetTop + VELICINA &&
+          Igrac.y + VELICINA > ciljEl.offsetTop;
+
+        if (dodir) {
+          pobjeda = true;
+          poruka.textContent = "Bravo, uspio si!";
+        }
+      }
+
+      function obradiTipku(event) {
+        const metoda = kontrole[event.key.toLowerCase()];
+        if (!metoda) return;
+
+        event.preventDefault(); // da strelice ne pomiču stranicu
+        if (pobjeda) return;
+
+        Igrac[metoda]();
+        prikaziIgraca();
+        provjeriCilj();
+      }
+
+      function reset() {
+        Igrac.x = 0;
+        Igrac.y = 0;
+        pobjeda = false;
+        poruka.textContent = "";
+        prikaziIgraca();
+        resetGumb.blur();
+      }
+
+      document.addEventListener("keydown", obradiTipku);
+      resetGumb.addEventListener("click", reset);
+      prikaziIgraca();
+    </script>
+  </body>
+</html>

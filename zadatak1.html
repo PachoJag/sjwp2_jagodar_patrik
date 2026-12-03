@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Zvučna ploča</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #1e1e2f; color: #fff; }
+    .ploca { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 30px; }
+    .ploca button { width: 120px; height: 100px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; background: #ffb703; }
+    .ploca button.aktivan { background: #fb5607; transform: scale(0.95); }
+    #poruka { font-size: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Zvučna ploča</h1>
+  <p>Klikni gumb ili pritisni tipku A, S, D ili F.</p>
+
+  <div class="ploca">
+    <button data-tipka="a">Bubanj<br>(A)</button>
+    <button data-tipka="s">Zvono<br>(S)</button>
+    <button data-tipka="d">Pljesak<br>(D)</button>
+    <button data-tipka="f">Efekt<br>(F)</button>
+  </div>
+
+  <p id="poruka">Još ništa nije pritisnuto.</p>
+
+  <script>
+    // Tipke su ključevi, a zvukovi vrijednosti
+    const zvukovi = {
+      a: new Audio("zvukovi/bubanj.wav"),
+      s: new Audio("zvukovi/zvono.wav"),
+      d: new Audio("zvukovi/pljesak.wav"),
+      f: new Audio("zvukovi/efekt.wav")
+    };
+
+    const gumbi = document.querySelectorAll(".ploca button");
+    const poruka = document.getElementById("poruka");
+
+    function sviraj(tipka) {
+      const zvuk = zvukovi[tipka];
+      zvuk.currentTime = 0; // da se zvuk može odmah ponoviti
+      zvuk.play();
+      istakniGumb(tipka);
+    }
+
+    function istakniGumb(tipka) {
+      const gumb = document.querySelector('[data-tipka="' + tipka + '"]');
+      gumb.classList.add("aktivan");
+      setTimeout(function () {
+        gumb.classList.remove("aktivan");
+      }, 150);
+    }
+
+    function obradiKlik(event) {
+      const tipka = event.currentTarget.dataset.tipka;
+      poruka.textContent = "Kliknut gumb za tipku: " + tipka.toUpperCase();
+      sviraj(tipka);
+    }
+
+    function obradiTipku(event) {
+      // preskoči prečace i tipke za kretanje po stranici
+      if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (["Tab", "Shift", "Enter", " "].includes(event.key)) return;
+
+      const tipka = event.key.toLowerCase();
+
+      if (zvukovi[tipka]) {
+        poruka.textContent = "Pritisnuta tipka: " + event.key.toUpperCase();
+        sviraj(tipka);
+      } else {
+        poruka.textContent = "Pritisnuta tipka: " + event.key + ". Nema zvuka za tu tipku";
+      }
+    }
+
+    gumbi.forEach(function (gumb) {
+      gumb.addEventListener("click", obradiKlik);
+    });
+    document.addEventListener("keydown", obradiTipku);
+  </script>
+</body>
+</html>

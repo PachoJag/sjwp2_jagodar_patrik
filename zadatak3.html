@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Kviz s vremenskim ograničenjem</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 15px; text-align: center; }
+    button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 17px; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button.tocno { background: #95d5b2; }
+    button.netocno { background: #ffadad; }
+    #rezultatPoruka { font-size: 20px; min-height: 28px; }
+  </style>
+</head>
+<body>
+  <h1>Kviz</h1>
+  <p id="vrijeme"></p>
+  <h2 id="pitanje"></h2>
+  <div id="odgovori"></div>
+  <p id="rezultatPoruka"></p>
+  <button id="novaIgra" hidden>Nova igra</button>
+
+  <script>
+    const pitanja = [
+      { pitanje: "Koja metoda dohvaća element po ID-u?",
+        odgovori: ["getElementById()", "getElement()", "findId()"], tocan: 0 },
+      { pitanje: "Koja funkcija izvršava kod nakon zadanog vremena?",
+        odgovori: ["wait()", "setTimeout()", "delay()"], tocan: 1 },
+      { pitanje: "Koji se događaj javlja pritiskom tipke na tipkovnici?",
+        odgovori: ["click", "submit", "keydown"], tocan: 2 },
+      { pitanje: "Koja ključna riječ u metodi označava trenutni objekt?",
+        odgovori: ["this", "self", "object"], tocan: 0 },
+      { pitanje: "Kojom se ključnom riječi stvara objekt pomoću konstruktora?",
+        odgovori: ["create", "new", "make"], tocan: 1 }
+    ];
+
+    const pitanjeEl = document.getElementById("pitanje");
+    const odgovoriEl = document.getElementById("odgovori");
+    const porukaEl = document.getElementById("rezultatPoruka");
+    const vrijemeEl = document.getElementById("vrijeme");
+    const novaIgraGumb = document.getElementById("novaIgra");
+
+    let indeks = 0;
+    let bodovi = 0;
+    let preostalo = 10;
+    let odbrojavanje = null;
+
+    function prikaziPitanje() {
+      const trenutno = pitanja[indeks];
+      pitanjeEl.textContent = (indeks + 1) + ". " + trenutno.pitanje;
+      porukaEl.textContent = "";
+      odgovoriEl.innerHTML = "";
+
+      trenutno.odgovori.forEach(function (tekst, i) {
+        const gumb = document.createElement("button");
+        gumb.textContent = tekst;
+        gumb.addEventListener("click", function () {
+          provjeriOdgovor(i);
+        });
+        odgovoriEl.appendChild(gumb);
+      });
+
+      pokreniVrijeme();
+    }
+
+    function pokreniVrijeme() {
+      preostalo = 10;
+      vrijemeEl.textContent = "Preostalo vrijeme: " + preostalo + " s";
+      odbrojavanje = setInterval(otkucaj, 1000);
+    }
+
+    function otkucaj() {
+      preostalo--;
+      vrijemeEl.textContent = "Preostalo vrijeme: " + preostalo + " s";
+      if (preostalo === 0) {
+        provjeriOdgovor(null); // vrijeme je isteklo
+      }
+    }
+
+    function provjeriOdgovor(odabrani) {
+      clearInterval(odbrojavanje);
+      const tocan = pitanja[indeks].tocan;
+      const gumbi = odgovoriEl.querySelectorAll("button");
+
+      gumbi.forEach(function (gumb) {
+        gumb.disabled = true; // samo jedan odgovor po pitanju
+      });
+      gumbi[tocan].classList.add("tocno");
+
+      if (odabrani === tocan) {
+        bodovi++;
+        porukaEl.textContent = "Točno!";
+      } else if (odabrani === null) {
+        porukaEl.textContent = "Vrijeme je isteklo! Netočno.";
+      } else {
+        gumbi[odabrani].classList.add("netocno");
+        porukaEl.textContent = "Netočno!";
+      }
+
+      setTimeout(sljedecePitanje, 2000);
+    }
+
+    function sljedecePitanje() {
+      indeks++;
+      if (indeks < pitanja.length) {
+        prikaziPitanje();
+      } else {
+        prikaziKraj();
+      }
+    }
+
+    function prikaziKraj() {
+      pitanjeEl.textContent = "Kraj kviza!";
+      odgovoriEl.innerHTML = "";
+      vrijemeEl.textContent = "";
+      porukaEl.textContent = "Točnih odgovora: " + bodovi + " od " + pitanja.length;
+      novaIgraGumb.hidden = false;
+    }
+
+    function novaIgra() {
+      indeks = 0;
+      bodovi = 0;
+      novaIgraGumb.hidden = true;
+      prikaziPitanje();
+    }
+
+    novaIgraGumb.addEventListener("click", novaIgra);
+    prikaziPitanje();
+  </script>
+</body>
+</html>

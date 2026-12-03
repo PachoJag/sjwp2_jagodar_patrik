@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Reakcija na boju</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    #pravokutnik { width: 90%; max-width: 400px; height: 220px; margin: 20px auto; background: #c1121f; border-radius: 10px; cursor: pointer; }
+    #pravokutnik.zeleno { background: #2b9348; }
+    button { font-size: 18px; padding: 10px 25px; cursor: pointer; }
+    #poruka { font-size: 22px; min-height: 30px; }
+  </style>
+</head>
+<body>
+  <h1>Reakcija na boju</h1>
+  <p>Klikni "Pokreni", a zatim klikni pravokutnik čim pozeleni.</p>
+
+  <button id="pokreni">Pokreni</button>
+  <div id="pravokutnik"></div>
+  <p id="poruka"></p>
+  <p>Najbolje vrijeme: <span id="najbolje">-</span></p>
+
+  <script>
+    const pokreni = document.getElementById("pokreni");
+    const pravokutnik = document.getElementById("pravokutnik");
+    const poruka = document.getElementById("poruka");
+    const najbolje = document.getElementById("najbolje");
+
+    const igra = {
+      stanje: "mirovanje", // "mirovanje", "cekanje" ili "klikni"
+      timer: null,
+      pocetak: 0,
+      najboljeVrijeme: null
+    };
+
+    function pokreniIgru() {
+      if (igra.stanje !== "mirovanje") return; // nema dva testa odjednom
+
+      igra.stanje = "cekanje";
+      pokreni.disabled = true;
+      pravokutnik.classList.remove("zeleno");
+      poruka.textContent = "Čekaj zelenu boju...";
+
+      const cekanje = Math.random() * 3000 + 2000; // 2 - 5 sekundi
+      igra.timer = setTimeout(promijeniBoju, cekanje);
+    }
+
+    function promijeniBoju() {
+      igra.stanje = "klikni";
+      igra.pocetak = Date.now();
+      pravokutnik.classList.add("zeleno");
+      poruka.textContent = "KLIKNI!";
+    }
+
+    function klikPravokutnika() {
+      if (igra.stanje === "cekanje") {
+        clearTimeout(igra.timer);
+        zavrsiIgru("Prerano!");
+      } else if (igra.stanje === "klikni") {
+        const vrijeme = Date.now() - igra.pocetak;
+        spremiNajbolje(vrijeme);
+        zavrsiIgru("Vrijeme reakcije: " + vrijeme + " ms");
+      }
+    }
+
+    function spremiNajbolje(vrijeme) {
+      if (igra.najboljeVrijeme === null || vrijeme < igra.najboljeVrijeme) {
+        igra.najboljeVrijeme = vrijeme;
+        najbolje.textContent = vrijeme + " ms";
+      }
+    }
+
+    function zavrsiIgru(tekst) {
+      igra.stanje = "mirovanje";
+      poruka.textContent = tekst;
+      pravokutnik.classList.remove("zeleno");
+      pokreni.disabled = false;
+      pokreni.textContent = "Pokreni ponovno";
+    }
+
+    pokreni.addEventListener("click", pokreniIgru);
+    pravokutnik.addEventListener("click", klikPravokutnika);
+  </script>
+</body>
+</html>
