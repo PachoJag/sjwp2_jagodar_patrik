@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zad 3</title>
+  </head>
+  <body>
+    <h1>Automobil</h1>
+    <p id="podaci"></p>
+    <button id="accelerate">Ubrzaj</button>
+    <button id="decelerate">Uspori</button>
+    <script>
+      const car = {
+        marka: "Nissan",
+        model: "R-33 Skyline",
+        godina: 1997,
+        brzina: 0,
+        ubrzaj() {
+          this.brzina += 10;
+        },
+        uspori() {
+          this.brzina -= 10;
+          if (this.brzina < 0) {
+            this.brzina = 0;
+          }
+        },
+        prikaziPodatke() {
+          return `Marka: ${this.marka}, Model: ${this.model}, Godina: ${this.godina}, Brzina: ${this.brzina} km/h`;
+        },
+        osvjetiprikaz() {
+          podaci.textContent = car.prikaziPodatke();
+        },
+      };
+
+      const podaci = document.getElementById("podaci");
+      const ubrzajBtn = document.getElementById("accelerate");
+      const usporiBtn = document.getElementById("decelerate");
+
+      car.osvjetiprikaz();
+
+      ubrzajBtn.addEventListener("click", () => {
+        car.ubrzaj();
+        car.osvjetiprikaz();
+      });
+
+      usporiBtn.addEventListener("click", () => {
+        car.uspori();
+        car.osvjetiprikaz();
+      });
+    </script>
+  </body>
+</html>

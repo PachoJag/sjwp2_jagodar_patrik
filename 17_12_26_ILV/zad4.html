@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Zad 4</title>
+    <style>
+      .svjetlo { width: 80px; height: 80px; border-radius: 50%; background: gray; margin: 8px; }
+  </style>
+    </style>
+  </head>
+  <body>
+    <h1>Semafor</h1>
+    <div id="crveno" class="svjetlo"></div>
+    <div id="zuto" class="svjetlo"></div>
+    <div id="zeleno" class="svjetlo"></div>
+    <button id="pokreni">Pokreni</button>
+    <button id="zaustavi">Zaustavi</button>
+
+  <script>
+    const crveno = document.getElementById("crveno");
+    const zuto = document.getElementById("zuto");
+    const zeleno = document.getElementById("zeleno");
+    let timer = null;
+
+    const semafor = {
+      trenutnoSvjetlo: "ugaseno",
+
+      promijeniSvjetlo() {
+        if (this.trenutnoSvjetlo === "crveno") {
+          this.trenutnoSvjetlo = "crveno-zuto";
+        } else if (this.trenutnoSvjetlo === "crveno-zuto") {
+          this.trenutnoSvjetlo = "zeleno";
+        } else if (this.trenutnoSvjetlo === "zeleno") {
+          this.trenutnoSvjetlo = "zuto";
+        } else {
+          this.trenutnoSvjetlo = "crveno";
+        }
+        this.prikazi();
+      },
+
+      prikazi() {
+        const s = this.trenutnoSvjetlo;
+        crveno.style.background = s === "crveno" || s === "crveno-zuto" ? "red" : "gray";
+        zuto.style.background = s === "zuto" || s === "crveno-zuto" ? "yellow" : "gray";
+        zeleno.style.background = s === "zeleno" ? "green" : "gray";
+      }
+    };
+
+    function izmjena() {
+      semafor.promijeniSvjetlo();
+      timer = setTimeout(izmjena, 2000);
+    }
+
+    document.getElementById("pokreni").addEventListener("click", () => {
+      if (timer === null) izmjena();
+    });
+    document.getElementById("zaustavi").addEventListener("click", () => {
+      clearTimeout(timer);
+      timer = null;
+    });
+  </script>
+  </body>
+</html>

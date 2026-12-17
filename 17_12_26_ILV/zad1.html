@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zad 1</title>
+  </head>
+  <body>
+    <h1>Dobrodošli</h1>
+    <input id="text" type="text" placeholder="Molimo unesite ime!" />
+    <button id="btn">Prikaži poruku</button>
+    <p id="msg"></p>
+    <script>
+      let text = document.getElementById("text");
+      let btn = document.getElementById("btn");
+      let msg = document.getElementById("msg");
+      btn.addEventListener("click", () => {
+        if (text.value === "") {
+          msg.textContent = "Molimo unesite ime!";
+        } else {
+          msg.textContent = `Pozdrav, ${text.value}! Dobrodošao na stranicu.`;
+        }
+      });
+    </script>
+  </body>
+</html>

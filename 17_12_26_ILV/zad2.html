@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zad 2</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+    <p id="text">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem ab
+      nisi repellendus vitae neque debitis numquam consectetur repellat
+      perspiciatis explicabo. Maiores error ducimus vel perferendis. Recusandae
+      iste modi laboriosam aliquid?
+    </p>
+    <button id="red">Crvena</button>
+    <button id="blue">Plava</button>
+    <button id="green">Zelena</button>
+    <script>
+      const text = document.getElementById("text");
+      const redBtn = document.getElementById("red");
+      const blueBtn = document.getElementById("blue");
+      const greenBtn = document.getElementById("green");
+
+      redBtn.addEventListener("click", () => {
+        text.style.color = "red";
+      });
+
+      blueBtn.addEventListener("click", () => {
+        text.style.color = "blue";
+      });
+
+      greenBtn.addEventListener("click", () => {
+        text.style.color = "green";
+      });
+    </script>
+  </body>
+</html>
