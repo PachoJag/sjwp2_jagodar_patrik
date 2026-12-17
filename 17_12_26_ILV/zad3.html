@@ -28,7 +28,7 @@
         prikaziPodatke() {
           return `Marka: ${this.marka}, Model: ${this.model}, Godina: ${this.godina}, Brzina: ${this.brzina} km/h`;
         },
-        osvjetiprikaz() {
+        osvjeziprikaz() {
           podaci.textContent = car.prikaziPodatke();
         },
       };
@@ -37,16 +37,16 @@
       const ubrzajBtn = document.getElementById("accelerate");
       const usporiBtn = document.getElementById("decelerate");
 
-      car.osvjetiprikaz();
+      car.osvjeziprikaz();
 
       ubrzajBtn.addEventListener("click", () => {
         car.ubrzaj();
-        car.osvjetiprikaz();
+        car.osvjeziprikaz();
       });
 
       usporiBtn.addEventListener("click", () => {
         car.uspori();
-        car.osvjetiprikaz();
+        car.osvjeziprikaz();
       });
     </script>
   </body>
